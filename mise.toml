@@ -4,11 +4,11 @@ watchexec = "latest"
 
 [tasks.day]
 description = "Eval a day package (e.g. mise run day 1)"
-sources = ["*.cue"]
+sources = ["day*/*"]
 usage = 'arg "<day>" help="Day number (e.g. 1 or day1)"'
 run = '''
 d="day${usage_day#day}"
-cue eval ".:$d"
+cue eval "./$d"
 '''
 
 [tasks.watch]
@@ -16,7 +16,7 @@ description = "Watch and live-eval a day package (e.g. mise run watch 1)"
 usage = 'arg "<day>" help="Day number (e.g. 1 or day1)"'
 run = '''
 d="day${usage_day#day}"
-watchexec -c -e cue -d 100ms -- cue eval ".:$d"
+watchexec -c -w "$d" -e cue,txt -d 100ms -- cue eval "./$d"
 '''
 
 [tasks.vet]
@@ -25,7 +25,7 @@ usage = 'arg "[day]" help="Optional day number (e.g. 1 or day1)"'
 run = '''
 if [ -n "${usage_day:-}" ]; then
   d="day${usage_day#day}"
-  cue vet ".:$d"
+  cue vet "./$d"
 else
   cue vet ./...
 fi
