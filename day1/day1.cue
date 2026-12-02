@@ -20,8 +20,8 @@ _count: [
     }
 ]
 
-// _sort: list.Sort(_count, {x: {}, y: {}, less: x.count > y.count})
-_sort: list.Sort(_count, {x: {}, y: {}, less: x.count < y.count})
+_sort: list.Sort(_count, {x: {}, y: {}, less: x.count > y.count})
+//_sort: list.Sort(_count, {x: {}, y: {}, less: x.count < y.count})
 
 result: list.Product(
     [
