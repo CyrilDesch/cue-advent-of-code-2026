@@ -1,12 +1,22 @@
 [tools]
 cue = "0.18.0"
+watchexec = "latest"
 
 [tasks.day]
 description = "Eval a day package (e.g. mise run day 1)"
+sources = ["*.cue"]
 usage = 'arg "<day>" help="Day number (e.g. 1 or day1)"'
 run = '''
 d="day${usage_day#day}"
 cue eval ".:$d"
+'''
+
+[tasks.watch]
+description = "Watch and live-eval a day package (e.g. mise run watch 1)"
+usage = 'arg "<day>" help="Day number (e.g. 1 or day1)"'
+run = '''
+d="day${usage_day#day}"
+watchexec -c -e cue -d 100ms -- cue eval ".:$d"
 '''
 
 [tasks.vet]
