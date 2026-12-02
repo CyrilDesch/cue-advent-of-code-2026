@@ -2,20 +2,20 @@
 cue = "0.18.0"
 
 [tasks.day]
-description = "Eval a day package (e.g. mise run day 01)"
-usage = 'arg "<day>" help="Day number (e.g. 1 or 01)"'
+description = "Eval a day package (e.g. mise run day 1)"
+usage = 'arg "<day>" help="Day number (e.g. 1 or day1)"'
 run = '''
-d=$(printf "day%02d" $((10#${usage_day#day})))
-cue eval "./$d"
+d="day${usage_day#day}"
+cue eval ".:$d"
 '''
 
 [tasks.vet]
-description = "Validate a day package or all packages (e.g. mise run vet 01)"
-usage = 'arg "[day]" help="Optional day number (e.g. 1 or 01)"'
+description = "Validate a day package or all packages (e.g. mise run vet 1)"
+usage = 'arg "[day]" help="Optional day number (e.g. 1 or day1)"'
 run = '''
 if [ -n "${usage_day:-}" ]; then
-  d=$(printf "day%02d" $((10#${usage_day#day})))
-  cue vet "./$d"
+  d="day${usage_day#day}"
+  cue vet ".:$d"
 else
   cue vet ./...
 fi
