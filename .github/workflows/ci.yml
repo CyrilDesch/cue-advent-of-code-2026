@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cue-lang/setup-cue@v1
+        with:
+          version: v0.18.0
+      - name: Check formatting
+        run: cue fmt --check ./...
+      - name: Validate examples
+        run: cue vet ./...

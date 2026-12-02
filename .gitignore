@@ -1,0 +1,8 @@
+# Advent of Code personal puzzle inputs should not be published
+**/input.txt
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
