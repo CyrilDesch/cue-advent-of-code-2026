@@ -16,7 +16,7 @@ description = "Watch and live-eval a day package (e.g. mise run watch 1)"
 usage = 'arg "<day>" help="Day number (e.g. 1 or day1)"'
 run = '''
 d="day${usage_day#day}"
-watchexec -c -w "$d" -e cue,txt -d 100ms -- cue eval "./$d"
+watchexec -c -w "$d" -e cue,txt -d 500ms --restart -- cue eval "./$d"
 '''
 
 [tasks.vet]
